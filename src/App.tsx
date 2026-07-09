@@ -28,6 +28,7 @@ import {
 
 import SearchIcon from "@mui/icons-material/Search";
 import ZoomOutMapIcon from "@mui/icons-material/ZoomOutMap";
+import LayersIcon from "@mui/icons-material/Layers";
 
 // ---- Types ----
 type Segment = {
@@ -261,6 +262,7 @@ function EndMarker({
 function App() {
   const [filtersOpen, setFiltersOpen] = useState(true);
   const [selectedSegment, setSelectedSegment] = useState<Segment | null>(null);
+  const [satellite, setSatellite] = useState(false);
   // const [distRange, setDistRange] = useState<number[]>([MIN_DIST, MAX_DIST]);
 
   const flyHomeRef = useRef<(() => void) | null>(null);
@@ -346,6 +348,20 @@ function App() {
             }}
           >
             <ZoomOutMapIcon />
+          </IconButton>
+        </Tooltip>
+
+        <Tooltip title={satellite ? "Street map" : "Satellite"}>
+          <IconButton
+            onClick={() => setSatellite((v) => !v)}
+            sx={{
+              backgroundColor: satellite ? "#374151" : "#ffffff",
+              color: satellite ? "#ffffff" : "rgba(0,0,0,0.54)",
+              boxShadow: 5,
+              "&:hover": { backgroundColor: satellite ? "#1f2937" : "#e8e8e8b0" },
+            }}
+          >
+            <LayersIcon />
           </IconButton>
         </Tooltip>
       </Box>
@@ -458,10 +474,17 @@ function App() {
         <FlyToSegment segment={selectedSegment} />
         <MapController flyHomeRef={flyHomeRef} />
 
-        <TileLayer
-          attribution="&copy; OpenStreetMap contributors &copy; CARTO"
-          url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-        />
+        {satellite ? (
+          <TileLayer
+            attribution="Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics"
+            url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+          />
+        ) : (
+          <TileLayer
+            attribution="&copy; OpenStreetMap contributors &copy; CARTO"
+            url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+          />
+        )}
 
         {segments.map((seg) => {
           const dimmed = false;
