@@ -174,7 +174,13 @@ function StartMarker({
       >
         <Stack spacing={1} sx={{ minWidth: 180 }}>
           <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
-            {segment.name}
+            <a
+              href={`https://www.strava.com/segments/${segment.id}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {segment.name}
+            </a>
           </Typography>
           <Typography variant="caption" sx={{ opacity: 0.7 }}>
             {segment.distanceMiles} mi · Start
@@ -224,7 +230,13 @@ function EndMarker({
       >
         <Stack spacing={1} sx={{ minWidth: 180 }}>
           <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
-            {segment.name}
+            <a
+              href={`https://www.strava.com/segments/${segment.id}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {segment.name}
+            </a>
           </Typography>
           <Typography variant="caption" sx={{ opacity: 0.7 }}>
             {segment.distanceMiles} mi · End
